@@ -1,4 +1,4 @@
-# Alex — Agentic Learning Equities eXplainer
+# financial-planner
 
 **A multi-agent, serverless SaaS financial planning platform on AWS.** Users track investment portfolios, and a team of specialised AI agents analyses them: classifying instruments, writing reports, generating charts and projecting retirement income. The agents are grounded in fresh market research held in a vector knowledge base (RAG).
 

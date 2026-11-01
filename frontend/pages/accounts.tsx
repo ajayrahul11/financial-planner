@@ -267,7 +267,7 @@ export default function Accounts() {
   return (
     <>
       <Head>
-        <title>Accounts - Alex AI Financial Advisor</title>
+        <title>Accounts - Financial Planner AI Advisor</title>
       </Head>
       <Layout>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
