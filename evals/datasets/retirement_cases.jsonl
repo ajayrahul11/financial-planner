@@ -1,0 +1,4 @@
+{"id":"ret-001","desc":"all-equity, long horizon, modest income","current_value":200000,"years":30,"target_income":40000,"allocation":{"equity":1.0,"bonds":0,"real_estate":0,"cash":0},"min_success":60}
+{"id":"ret-002","desc":"huge income target, tiny portfolio, short horizon","current_value":10000,"years":3,"target_income":150000,"allocation":{"equity":0.6,"bonds":0.4,"real_estate":0,"cash":0},"max_success":5}
+{"id":"ret-003","desc":"all cash cannot sustain inflating withdrawals","current_value":500000,"years":5,"target_income":60000,"allocation":{"equity":0,"bonds":0,"real_estate":0,"cash":1.0},"max_success":5}
+{"id":"ret-004","desc":"zero current value still gets contributions","current_value":0,"years":30,"target_income":30000,"allocation":{"equity":0.7,"bonds":0.3,"real_estate":0,"cash":0}}

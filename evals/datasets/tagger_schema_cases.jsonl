@@ -1,0 +1,9 @@
+{"id":"tag-001","desc":"asset class sums to exactly 100","asset_class":{"equity":100},"expect":"valid","source":"code-path: AllocationBreakdown validator"}
+{"id":"tag-002","desc":"asset class 60/40 split","asset_class":{"equity":60,"fixed_income":40},"expect":"valid","source":"code-path"}
+{"id":"tag-003","desc":"sums to 80 (model dropped a bucket)","asset_class":{"equity":50,"fixed_income":30},"expect":"invalid","source":"failure-mode: LLM omits remainder, triggers retry"}
+{"id":"tag-004","desc":"sums to 130 (double counted)","asset_class":{"equity":100,"fixed_income":30},"expect":"invalid","source":"failure-mode: LLM double counts"}
+{"id":"tag-005","desc":"boundary: sums to 103, inside tolerance","asset_class":{"equity":100,"fixed_income":3},"expect":"valid_but_loose","source":"tolerance audit: abs(total-100)>3"}
+{"id":"tag-006","desc":"boundary: sums to 103.5, outside tolerance","asset_class":{"equity":100,"fixed_income":3.5},"expect":"invalid","source":"tolerance audit"}
+{"id":"tag-007","desc":"boundary: sums to 97, inside tolerance","asset_class":{"equity":97},"expect":"valid_but_loose","source":"tolerance audit"}
+{"id":"tag-008","desc":"negative allocation","asset_class":{"equity":110,"fixed_income":-10},"expect":"invalid","source":"failure-mode: negative weight"}
+{"id":"tag-009","desc":"single field above 100","asset_class":{"equity":150},"expect":"invalid","source":"Field(le=100)"}

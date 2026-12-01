@@ -1,0 +1,1 @@
+{"pass_rate": 1.0, "avg_judge": 70.0, "_note": "PLACEHOLDER - run UPDATE_BASELINE=1 pytest -m live once, review last_run.json, commit"}

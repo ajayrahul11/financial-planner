@@ -69,17 +69,19 @@ async def run_reporter_agent(
 
         response = result.final_output
 
+        # The guardrail runs whether or not LangFuse is configured; tracing is optional.
+        evaluation = await evaluate(REPORTER_INSTRUCTIONS, task, response)
+        score = evaluation.score / 100
+        comment = evaluation.feedback
         if observability:
             with observability.start_as_current_span(name="judge") as span:
-                evaluation = await evaluate(REPORTER_INSTRUCTIONS, task, response)
-                score = evaluation.score / 100
-                comment = evaluation.feedback
                 span.score(name="Judge", value=score, data_type="NUMERIC", comment=comment)
-                observation = f"Score: {score} - Feedback: {comment}"
-                observability.create_event(name="Judge Event", status_message=observation)
-                if score < GUARD_AGAINST_SCORE:
-                    logger.error(f"Reporter score is too low: {score}")
-                    response = "I'm sorry, I'm not able to generate a report for you. Please try again later."
+                observability.create_event(
+                    name="Judge Event", status_message=f"Score: {score} - Feedback: {comment}"
+                )
+        if score < GUARD_AGAINST_SCORE:
+            logger.error(f"Reporter score is too low: {score}")
+            response = "I'm sorry, I'm not able to generate a report for you. Please try again later."
 
         # Save the report to database
         report_payload = {
